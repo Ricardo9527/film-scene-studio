@@ -1,0 +1,38 @@
+name: Verify public installers and MCP
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install SHA-256 checked ZIP and test embedded stdio
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:CODEX_HOME = Join-Path $env:RUNNER_TEMP 'test-codex'
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'local'
+          $env:FILM_SCENE_SERVICE_FILE = Join-Path $env:RUNNER_TEMP 'mcp.json'
+          & .\scripts\install-windows.ps1
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Film Scene Viewfinder 0.2.5\Film Scene Viewfinder.exe'
+          $cfg = Join-Path $env:CODEX_HOME 'config.toml'
+          if (!(Select-String -LiteralPath $cfg -SimpleMatch '[mcp_servers.film_scene_viewfinder]')) { throw 'Not registered' }
+          node scripts/verify-live.cjs $app
+          if ($LASTEXITCODE -ne 0) { throw 'MCP live verification failed' }
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install arm64 ZIP and test embedded stdio
+        run: |
+          export CODEX_HOME="$RUNNER_TEMP/test-codex"
+          export FILM_SCENE_SERVICE_FILE="$RUNNER_TEMP/service.json"
+          bash scripts/install-mac.sh
+          grep -F '[mcp_servers.film_scene_viewfinder]' "$CODEX_HOME/config.toml"
+          node scripts/verify-live.cjs "$HOME/Applications/Film Scene Viewfinder 0.2.5.app/Contents/MacOS/Film Scene Viewfinder"
