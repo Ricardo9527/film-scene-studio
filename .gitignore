@@ -1,0 +1,15 @@
+.DS_Store
+*.filmscene
+*.env
+*.spz
+*.zip
+*.exe
+*.app/
+*.pyc
+__pycache__/
+.codex/
+.project-library/
+node_modules/
+*.log
+service.json
+atlas.bin

@@ -1,0 +1,163 @@
+.ref-panel {
+  position: fixed;
+  inset: 46px 0 0 auto;
+  z-index: 6;
+  width: min(354px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--pane);
+  border-left: 1px solid var(--line);
+  box-shadow: -8px 0 25px #0004;
+  font-size: 12px;
+}
+.ref-panel h3 {
+  display: block;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ref-panel fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.ref-panel button {
+  padding: 6px 8px;
+}
+.ref-panel p {
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.ref-title {
+  padding: 9px 12px 9px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #262628;
+}
+.ref-title span,
+.ref-fields > span,
+.ref-fields label {
+  white-space: nowrap;
+  color: var(--sub);
+}
+.ref-line,
+.ref-fields {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ref-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 14px 16px 24px;
+}
+.ref-panel .ref-fill {
+  width: 100%;
+  padding: 9px;
+}
+.ref-fill:not(.primary) {
+  background: #ffffff0d;
+}
+.ref-fill:not(.primary):hover {
+  background: #ffffff19;
+}
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 150px;
+  overflow: auto;
+  margin: 9px -3px 4px;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+.ref-grid button {
+  position: relative;
+  aspect-ratio: 1.6;
+  padding: 0;
+  overflow: hidden;
+  background: #121212;
+}
+.ref-grid button[aria-pressed='true'] {
+  outline: 2px solid var(--select);
+}
+.ref-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ref-grid [data-hidden='true'] img {
+  opacity: 0.38;
+}
+.ref-grid span,
+.ref-grid svg {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  background: #111b;
+  border-radius: 3px;
+  font-size: 10px;
+  padding: 1px 4px;
+}
+.ref-grid svg {
+  left: auto;
+  right: 2px;
+  padding: 1px;
+}
+.ref-export,
+.ref-calibration {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.ref-export summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.ref-export label {
+  height: 28px;
+  gap: 6px;
+}
+.ref-export button {
+  margin-top: 6px;
+}
+.ref-summary {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.ref-fields {
+  margin: 7px 0;
+  gap: 4px;
+}
+.ref-fields > span {
+  width: 49px;
+  flex: none;
+}
+.ref-fields label {
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+  font-size: 11px;
+}
+.ref-fields input {
+  min-width: 0;
+  width: 100%;
+  background: #151517;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 3px;
+  color: #eee;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ref-fields input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.ref-calibration .ref-line:last-child {
+  margin-top: 10px;
+}

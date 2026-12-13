@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data:; img-src 'self' data:">
+<title>Film Scene · Viewfinder</title>
+<style>
+* { box-sizing: border-box }
+/* Palette, kept in step with Mac/StudioTheme.swift and studio-theme.js. */
+:root { --surround:#141415; --ink:#eeeeee; --tally:#ff3b30; --mark:#ffffff; --gate:rgba(255,255,255,.55);
+  --mask:rgba(0,0,0,.26); --gate-dim:rgba(255,255,255,.17);
+  --osd:rgba(12,12,13,.68); --pivot-edge:#111111; --pivot-halo:rgba(255,255,255,.5);
+  --focus:rgba(255,255,255,.7); --drop:rgba(0,0,0,.25); }
+html,body { margin: 0; height: 100%; overflow: hidden; background: var(--surround); color: var(--ink); font: 14px -apple-system,sans-serif; }
+main { position:relative; width:100vw; height:100vh; }
+#gate { position:absolute; pointer-events:none; }
+body:not(.start):not(.unframed) #gate { outline:1px solid var(--gate); box-shadow:0 0 0 150vmax var(--mask); }
+/* Monitor overlay: corner marks and the generating label. */
+#gate .monitor { position:absolute; inset:0; display:none; pointer-events:none; }
+body:not(.start):not(.unframed) #gate .monitor { display:block; }
+#gate .corner { position:absolute; width:22px; height:22px; border:0 solid var(--mark); opacity:.95; }
+#gate .corner.tl { left:-1px; top:-1px; border-width:2px 0 0 2px; }
+#gate .corner.tr { right:-1px; top:-1px; border-width:2px 2px 0 0; }
+#gate .corner.bl { left:-1px; bottom:-1px; border-width:0 0 2px 2px; }
+#gate .corner.br { right:-1px; bottom:-1px; border-width:0 2px 2px 0; }
+#gate .osd { position:absolute; top:10px; left:12px; display:flex; gap:8px; align-items:center;
+  font:500 11px "SF Mono",ui-monospace,Menlo,monospace; letter-spacing:.02em; color:var(--tally);
+  padding:3px 7px; border-radius:3px; white-space:nowrap; background:var(--osd); }
+#gate .osd[hidden] { display:none; }
+#gate .osd .tag { padding:0 5px; border:1px solid currentColor; border-radius:2px; font-size:10px; line-height:14px; }
+#gate .osd .name { font-family:-apple-system,"PingFang SC",sans-serif; }
+body:not(.start):not(.unframed) #gate.render-view { outline-color:var(--gate-dim); }
+body:not(.start):not(.unframed) #gate.render-view::after {
+  content:""; position:absolute; inset:-1px; pointer-events:none;
+  --dash-x:repeating-linear-gradient(to right,var(--tally) 0 30px,transparent 30px 60px);
+  --dash-y:repeating-linear-gradient(to bottom,var(--tally) 0 30px,transparent 30px 60px);
+  background:var(--dash-x) top/100% 2px no-repeat,var(--dash-x) bottom/100% 2px no-repeat,
+             var(--dash-y) left/2px 100% no-repeat,var(--dash-y) right/2px 100% no-repeat;
+}
+canvas { display:block; width:100%; height:100%; outline:0; touch-action:none; user-select:none; }
+canvas[hidden] { display:none; }
+canvas:active { cursor:grabbing }
+#pivot { position:absolute; width:10px; height:10px; transform:translate(-50%,-50%); border-radius:50%;
+  border:1.5px solid var(--pivot-edge); background:var(--mark); box-shadow:0 0 0 1px var(--pivot-halo),0 0 3px var(--pivot-edge); pointer-events:none }
+#status { position:absolute; inset:45% 1rem auto; text-align:center; pointer-events:none; }
+#coverage {
+  --base:oklch(16% .001 70); --neutral:oklch(99.2% 0 70); --accent:var(--neutral);
+  position:absolute; bottom:8px; right:8px; z-index:2; pointer-events:none;
+  color:var(--neutral); user-select:none;
+}
+#coverage[data-status=good] { --coverage-fill:oklch(72% .13 153) }
+#coverage[data-status=unseen] { --accent:oklch(70% 0 70); --coverage-fill:oklch(78% .16 80) }
+#coverage figure {
+  position:relative; margin:0 0 8px; width:256px; padding:14px 10px; isolation:isolate;
+  transform-origin:bottom right; animation:reveal .2s ease-out;
+}
+#coverage figure::before {
+  content:""; position:absolute; inset:-24px; z-index:-1;
+  background:radial-gradient(ellipse closest-side,color-mix(in oklab,var(--base) 70%,transparent),
+    color-mix(in oklab,var(--base) 40%,transparent) 40%,transparent);
+}
+#coverage figure svg {
+  display:block; width:100%; aspect-ratio:1;
+  mask-image:radial-gradient(ellipse closest-side,black 55%,transparent);
+}
+#coverage button {
+  --pigment:var(--base); pointer-events:auto; display:flex; margin-left:auto; align-items:center;
+  cursor:pointer; height:32px; width:32px; padding:0; border:0; border-radius:16px; overflow:hidden;
+  color:var(--accent); background:color-mix(in oklab,var(--pigment) 72%,transparent);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  box-shadow:0 0 0 .5px color-mix(in oklab,var(--pigment),white 13%),0 4px 6px -1px var(--drop),0 2px 4px -2px var(--drop);
+  transition:width .2s ease-out,color .2s ease-out,background-color .2s ease-out;
+}
+#coverage:is([data-status=good],[data-status=unseen]) button[aria-expanded=false] {
+  --pigment:color-mix(in oklab,var(--base),currentColor 21%);
+}
+#coverage button:focus-visible { outline:2px solid var(--focus); outline-offset:2px }
+#coverage button[aria-expanded=true] { width:256px; color:var(--neutral) }
+#coverage button svg { flex:none; margin:8px }
+#coverage button path { transition:opacity .15s }
+#coverage .cross, #coverage button[aria-expanded=true]:is(:hover,:focus-visible) .icon { opacity:0 }
+#coverage button[aria-expanded=true]:is(:hover,:focus-visible) .cross { opacity:1 }
+#coverage .meter, #coverage .face, #coverage .live { color:var(--accent) }
+#coverage .meter {
+  display:flex; align-items:center; min-width:0; flex:1; gap:10px; padding-right:10px;
+  animation:reveal .15s .075s backwards; font:500 12px -apple-system,sans-serif; font-variant-numeric:tabular-nums;
+}
+#coverage button[aria-expanded=false] .meter { display:none }
+#coverage .track { height:4px; flex:1; border-radius:2px; background:color-mix(in oklab,currentColor 15%,transparent) }
+#coverage .fill { display:block; border-radius:2px; height:100%; background:var(--coverage-fill,currentColor); transition:width .2s ease-out }
+@keyframes reveal { from { opacity:0; transform:scale(.9) } }
+@media (prefers-reduced-motion:reduce) { #coverage * { animation:none !important; transition:none !important } }
+</style>
+</head>
+<body>
+<main id="frame"><canvas tabindex="0" aria-label="雕塑庭院取景框"></canvas><div id="gate"><div class="monitor" aria-hidden="true"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="osd generating" hidden><span class="tag">机位</span><span class="name">生成中</span></div></div></div><div hidden id="pivot"></div><div id="status" role="status">正在载入场景…</div>
+<div id="coverage" hidden>
+  <figure id="coverage-map" hidden>
+    <svg role="img" aria-label="等距场景范围、机位视锥与取景重叠" viewBox="-.6 -.6 1.2 1.2" fill="none" stroke="currentColor">
+      <g class="bounds" opacity=".14"></g>
+      <g class="references" stroke-linejoin="round"></g>
+      <g class="links" stroke-linecap="round" stroke-dasharray="2 3"></g>
+      <path class="face" fill="currentColor" fill-opacity=".16" stroke="none"/>
+      <path class="live" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </figure>
+  <button type="button" aria-expanded="false" aria-controls="coverage-map" aria-label="展开取景覆盖率">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path class="icon" d="M14 2.75h2 M21.25 8v2 M15.25 15.25h-3.5a3 3 0 0 1-3-3v-3.5 M19 2.75A2.25 2.25 0 0 1 21.25 5 M21.25 13A2.25 2.25 0 0 1 19 15.25 M8.75 5A2.25 2.25 0 0 1 11 2.75 M2.75 14v2 M10 21.25H8 M15.25 15.25v-3.5a3 3 0 0 0-3-3h-3.5 M5 21.25A2.25 2.25 0 0 1 2.75 19 M15.25 19A2.25 2.25 0 0 1 13 21.25 M2.75 11A2.25 2.25 0 0 1 5 8.75"/>
+      <path class="cross" d="M6 6l12 12M6 18L18 6"/>
+    </svg>
+    <span class="meter" aria-hidden="true"><span class="track"><span class="fill"></span></span><span class="value"></span></span>
+  </button>
+</div>
+</main>
+<script src="./boot.js" type="module"></script>
+</body></html>

@@ -1,0 +1,3 @@
+ff57bc5791ae58a3c51981d68feb4490a84e35336b5a0763bc293755fe6d9346  Film-Scene-Viewfinder-0.2.5-Setup-x64.exe
+24694758c72a3a72c2371dc6184edb9573655ec8c63d37d5f14130d3665f088e  Film-Scene-Viewfinder-0.2.5-mac-arm64.zip
+2733b9770ea622fc21858201a56f9c71eecca090971914b3c014e3d5a0bda047  Film-Scene-Viewfinder-0.2.5-win-x64.zip
