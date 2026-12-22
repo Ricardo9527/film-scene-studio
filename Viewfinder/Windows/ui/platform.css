@@ -1,0 +1,16 @@
+/* The caption shares Studio's existing top row. Only its blank space drags. */
+#top {
+  --caption-width: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 140px)));
+  padding-left: calc(10px + env(titlebar-area-x, 0px));
+  padding-right: calc(10px + max(0px, var(--caption-width)));
+  -webkit-app-region: drag;
+}
+#top :is(button, input, select, [role="button"], [contenteditable]) {
+  -webkit-app-region: no-drag;
+}
+#top .sceneName {flex-shrink: 1}
+#top .sceneName .ico {flex-shrink: 0}
+#top .crumb {overflow: hidden}
+#top .crumb .trim {min-width: 0}
+#top .project.trim {flex-shrink: 2}
+#view {touch-action: none}

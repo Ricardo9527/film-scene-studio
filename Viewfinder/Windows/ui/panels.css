@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  --text: #ececec;
+  --secondary: #a3a3a6;
+  --panel: #262628;
+  --line: #ffffff12;
+  --border: #ffffff1f;
+  --hover: #ffffff0f;
+  --active: #ffffff1a;
+  font: 13px/1.45 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  color: var(--text);
+  background: #1f1f21;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+* {box-sizing:border-box; scrollbar-width:thin; scrollbar-color:#555 transparent}
+body, h1, h2, p, button, input {margin:0}
+h1 {font-weight:600; font-size:18px}
+h2 {font-weight:600; font-size:13px}
+button, select, input {color:inherit; font:inherit; min-width:0}
+button, select {
+  padding:3px 10px;
+  border:1px solid var(--border);
+  white-space:nowrap;
+  background:#353538;
+  border-radius:6px;
+  cursor:pointer;
+}
+button:not(:disabled):hover, select:hover {background-color:#46464a}
+button:not(:disabled):active {background-color:#4e4e50}
+button:disabled, input:disabled {opacity:.42; cursor:default}
+:focus-visible {outline:2px solid #ffffff85; outline-offset:-1px}
+button.plain, .segmented button {background:none; border-color:transparent}
+button.plain:hover:enabled {background-color:var(--hover)}
+button.primary {background:#ededed; color:#111; font-weight:600}
+button.primary:hover:enabled {background:#fff}
+.danger {color:#ff776f}
+.warning {color:#ffae58; overflow-wrap:anywhere; user-select:text}
+small, .secondary {color:var(--secondary); font-size:11.5px}
+small {display:block; margin-top:3px}
+.row {display:flex; align-items:center; gap:10px}
+.spread {justify-content:space-between}
+.trim {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.segmented {display:flex; background:#161617; padding:2px; border-radius:7px; flex:none}
+.segmented button {flex:1; padding:2px 7px; font-size:12px; border-radius:5px}
+button[aria-pressed=true], .segmented button[aria-pressed=true] {background:#49494d; box-shadow:0 1px 4px #0004}
+[hidden] {display:none!important}

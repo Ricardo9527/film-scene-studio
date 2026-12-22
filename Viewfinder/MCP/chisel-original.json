@@ -1,0 +1,614 @@
+{
+  "tools": [
+    {
+      "name": "run_script",
+      "description": "Execute an async JavaScript function body inside Chisel QuickJS. Use await chisel.<name>(input) and return concise results. Read get_scene and chisel_guide first. No DOM, host code, network or paid generation. Earlier edits can survive an error; inspect before retrying.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "description": "The body of an async function: plain JavaScript, no TypeScript annotations. `await` each call and `return` what the next decision needs.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_scene",
+      "description": "The scene: every node with its id, kind, name, position and params, plus what is selected, what is locked, what is hidden, and which container is being worked inside. Read this before editing anything. CHANGING A WHOLE SET STARTS HERE: every window, every wall, every pillar -- ask for that kind and the answer is those nodes and their ids, which is the list one run_edits call then works from. Reading the whole scene to pick fourteen openings out of three hundred nodes spends the turn the edits were going to go in. A GROUP HOLDING PARTS AND NO FURTHER GROUP READS AS ONE ROW -- its name, where it stands, how big it is, how many parts it holds and what kinds they are. That is why grouping an assembly as you build it is what keeps a large scene readable: forty pines in one group cost one row, and forty loose at the root cost forty. A packed row counts two ways, and they differ wherever something repeats: `parts` is NODES, which is what open hands back and what the object budget is about, and `copies` is how many are DRAWN. One scattered tree is one part and forty copies, and both are true. A packed row also says HOW ITS CONTENTS SIT: `spacing` is how far apart the things at that level stand, as a median, so a district reads 60 m apart and a shelf 0.2 m. It describes THAT LEVEL only -- a district's spacing says nothing about the furniture three levels inside it, and `open` is how you find that out. Where a group's parts clump into part of its box the row carries `look`, which is advice and not a refusal: the box overstates where the parts are, so CAPTURE A VIEW of it before building into or around it rather than trusting the numbers. A group holding something that repeats reports no spacing at all: one node draws the whole scatter, so there are no gaps between nodes to measure and `copies` is what says how much is there. The SCATTER'S OWN ROW says it instead, as `spread`: how far apart its copies stand and which way they heap -- \"~9 m apart, piled toward +x\" is forty trees along one edge, where a box and a count alone read the same as forty spread evenly. A piled scatter carries `look` for the same reason a clumped group does. A scatter's own `repeat` states what it was ASKED for -- how many or how far apart, over how much of the path, how hard they gather, how far they are thrown off it -- and the path itself is the PARENT node, so read that curve rather than guessing its shape from a distance. Where those numbers already place the copies, which is a line whose throw is smaller than its own spacing, there is no `spread` at all: the repeat has said it. A region scatter and a line thrown wider than its gap both still measure, because neither is where its numbers say. Like everything else here it describes that node and not what stands near it. A row with no `box` but an `extent` line is a node that should have drawn and did not; a camera, a path point or a group of them simply has no extent and says nothing. Rows read back what the edit tools wrote, in those tools' own field names, and leave out a field at its default.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Answer with only the nodes of this kind, named as the answer's own `kind` field names it: \"window\" is an opening, and \"wall\", \"group\", \"curve\", \"camera\", \"tree\", \"instance\" and every prim name are the rest. A kind nothing answers to is refused with the kinds that are there. Leave it out for the whole scene; either way what is selected and how many stand loose at the root are counted over the whole scene rather than over the answer. A kind reaches INSIDE packed groups: ask for every window and the ones inside assemblies are in the answer.",
+            "type": "string"
+          },
+          "open": {
+            "description": "A packed group's id, or several: answer with that group's contents instead of its one row. ONE LEVEL DOWN -- opening a city answers with its buildings, each still packed, and opening a building then answers with its rooms. A list walks a whole path in one call. For when the ask is about the inside of something -- this table's legs, that block's corner shop. What the reader is pointing at opens on its own, so a message about the selection does not need this. It changes nothing in the scene; it is a way of reading it, and set_node_flags packed is how a decision is made to stick.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "check_view",
+      "description": "Where the USER is looking from and what they are pointing at, which no capture shows: capture_scene_view renders from a fixed viewpoint and capture_camera_view through a scene camera, and neither is where they are standing. WHEN TO CALL IT: the moment someone says they cannot see anything, their scene looks empty, or everything has gone grey -- before capturing, since a capture of yours looks fine and tells you nothing about their screen. AND whenever they say THIS, THAT or HERE without an id: \"make this one taller\" is `hoveredId`, else `cursorHit.nodeId` (hover clears once the pointer leaves for the chat), else the selection get_scene lists; \"put a lamp here\" is `cursorHit.point`, standing on the face `cursorHit.normal` points out of. `cursorHit` is what lies under where the pointer last rested on the viewport, seen from the view now, with `nodeId` absent on bare ground; `secondsAgo` says how long ago it left that spot, so a minute-old point is worth confirming before you build on it. `activeTool` is what their next click does: an add, cut, placing or drawing mode means they are mid-task, so do not edit what they are working on. What the readings mean: `standoff` is metres from the eye to the nearest face of everything drawn, and `ahead` false means the scene is BEHIND them. Read standoff against `sceneSize`, the longest side of that extent: a standoff many times it is far out, and the same number on a twelve- kilometre site is standing in it. `inFrame.names` empty with `inFrame.of` above zero means a scene exists and none of it is on screen. `inside` is set when the eye is within a solid, which looks like an empty grey field. `mode` is orbit, fly or walk, and a walk-mode eye is at head height. `control` is the control that fixes what was found, with its chord: say it to them rather than only describing the problem.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "check_edits",
+      "description": "What has happened to this scene and who did it: your own edits and the user's, in one list, with undos and redos shown as themselves. THE USER KEEPS EDITING WHILE YOU WORK. They nudge a node by accident and press Cmd+Z; they take back something you just built. Neither shows up in this conversation, and what you did earlier is gone from it once it is compacted -- this list is the only record of either. CHECK IT BEFORE YOU WRITE to a node whose position or size you read some turns ago, and before you rebuild something you think is missing: if the line says the user undid it, they took it away on purpose. Name nodes to get just their story. It reads only -- undo and redo are the user's, and asking here changes nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "nodes": {
+            "description": "Node ids to narrow to. Left out, you get the last edits to the whole scene.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "since": {
+            "description": "An entry number the last answer gave as its newest: only what came after it. For checking what the user did between your turns.",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "capture",
+      "description": "A clay picture of the scene, returned as an image: from a named viewpoint, or through one of the scene's cameras when `camera` is its id. Look after each phase of building; a script cannot see.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "description": "How big a picture. \"glance\" is the cheap one and the default (X-ray defaults to \"check\"): use it every few edits. \"check\" costs several times as much and is for judging the build against a reference picture.",
+            "enum": [
+              "glance",
+              "check"
+            ],
+            "type": "string"
+          },
+          "of": {
+            "description": "Frame the picture on this node, by name or id (every node with that name counts), with the rest of the scene still drawn around it. The zoom for one part of a big site when its surroundings matter; `only` drops them. A `section` with `of` frames on that node too.",
+            "type": "string"
+          },
+          "only": {
+            "description": "Render just these node ids, alone and framed on themselves. Two jobs. It is the one way to SEE a node another solid has swallowed, since the whole-scene picture shows only the solid that ate it. It also fills the frame with the part, as `of` does, but drops everything around it.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "view": {
+            "description": "Which viewpoint. \"sheet\" is front, left, threeQuarter and top on one page, for a milestone: when the massing stands, when the detail is in, and before you call it done. It ignores `detail`. \"reference\" looks through the Reference camera, the angle a reference picture was taken from, and is what you get with no `view` once read_reference_depth has placed that camera: compare THAT with the picture. Name another view to look from elsewhere.",
+            "enum": [
+              "front",
+              "back",
+              "left",
+              "right",
+              "threeQuarter",
+              "top",
+              "sheet",
+              "reference"
+            ],
+            "type": "string"
+          },
+          "orthographic": {
+            "description": "No perspective: a meter is the same size anywhere in the frame. front, back, left and right become level ELEVATIONS and top a PLAN, drawn the way a drawing set's sheets are, so compare them against those sheets directly. The answer's `camera.metersAcross` is the frame's width in meters: divide by the picture's width in pixels and any length in it can be read off.",
+            "type": "boolean"
+          },
+          "section": {
+            "additionalProperties": false,
+            "description": "Cut the scene open along a vertical plane and look at the cut square on, as a drawing set's SECTION does: solids the plane passes through filled dark, everything beyond drawn in line, everything in front of it removed. Orthographic, with `camera.metersAcross` to measure by; `view` is ignored. This is how to check what no outside view shows: floor-to-ceiling heights, slab and roof thickness, a stair's rise, whether a floor meets its walls. Give `axis` with `at` or with `fraction`, OR `through`. `fraction` places the cut on the build itself, which is the way to name a cut through a part: `of` \"Garage\", `fraction` 0.5 cuts through its middle wherever it stands.",
+            "properties": {
+              "at": {
+                "description": "Where the plane stands along `axis`, in meters.",
+                "type": "number"
+              },
+              "axis": {
+                "description": "The plane x = at (\"x\") or z = at (\"z\"). Looks toward the axis's positive side.",
+                "enum": [
+                  "x",
+                  "z"
+                ],
+                "type": "string"
+              },
+              "flip": {
+                "description": "Look the other way across the cut.",
+                "type": "boolean"
+              },
+              "fraction": {
+                "description": "How far along `axis` across `of` (or the whole build) the plane stands, 0 to 1.",
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "of": {
+                "description": "The node, by name or id, that `fraction` measures across; every node with that name counts. Omitted measures the whole build.",
+                "type": "string"
+              },
+              "through": {
+                "description": "A cut line on the plan: two points [x, z] in meters. Looks to the left of the walk from the first point to the second, the way a section mark's arrows point.",
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "xray": {
+            "description": "Draw every surface's creases and outline over the picture, solid where in plain sight and dotted where something is in front: what is hidden inside or behind a solid shows without `only`. Comes at check size unless `detail` says otherwise: its lines do not read in a glance.",
+            "type": "boolean"
+          },
+          "camera": {
+            "description": "A scene camera's id, to look through it. Only `xray` applies with it; every other argument is ignored.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_design_note",
+      "description": "One craft note by name. With no `section`, the index of every note by job and by section: read the index first, then the notes the job names.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "section": {
+            "description": "The note's name, from the index.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "chisel_guide",
+      "description": "How to drive Chisel. With no arguments: the working rules, the limits, what the paid actions cost, and every function a script can call with one line each. With `functions`: the full TypeScript declaration of each one named. Call it once before the first script.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "functions": {
+            "description": "Function names from the list, to read in full.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "answer_errand",
+      "description": "Reply to the exact pending original Chisel planning request by id. Use its requested answer schema.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "description": "An object matching the schema the errand gave.",
+            "type": "object"
+          },
+          "id": {
+            "description": "The errand's id, as the errand gave it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "answer"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "download",
+      "description": "Return a local Chisel export as a file. Use only assets of this scene. Do not supply transfer or a path.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "description": "Optional. Each kind saves as one format: scene chisel, mesh glb, splat spz, depth png, video mp4, render as stored. Another is refused.",
+            "type": "string"
+          },
+          "ids": {
+            "description": "Part ids for mesh, a camera id for render and depth, a row id for splat and video, the attachment's id for attachment.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "transfer": {
+            "description": "Set by Chisel's local server; leave it out.",
+            "type": "string"
+          },
+          "what": {
+            "enum": [
+              "scene",
+              "mesh",
+              "splat",
+              "render",
+              "depth",
+              "snapshot",
+              "video",
+              "attachment"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "what"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "set_plan",
+      "description": "Keep the build phases of the active Chisel scene in sync with the task. A plan alone never grants permission to generate.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "areas": {
+            "description": "Where each step will build, drawn as a box in the viewport while the reader waits. Rough is wanted: about the right place at about the right size beats none, and a plan is a guess about a scene that is not built yet. Give one to every step that builds somewhere. Replaces what a step already carries.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "description": "Which step it belongs to, counting from 0.",
+                  "type": "number"
+                },
+                "center": {
+                  "description": "Its centre in world meters, x y z, y up.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "parts": {
+                  "description": "The main pieces the step builds, up to 8, each named exactly as the node that builds it will be named. Each draws its own box until that node exists. Only where you already know the pieces and roughly where they go.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "center": {
+                        "description": "Its centre in world meters, x y z, y up.",
+                        "items": {
+                          "type": "number"
+                        },
+                        "maxItems": 3,
+                        "minItems": 3,
+                        "type": "array"
+                      },
+                      "name": {
+                        "description": "The node's name, word for word.",
+                        "type": "string"
+                      },
+                      "size": {
+                        "description": "Its whole extent in metres, width height depth.",
+                        "items": {
+                          "type": "number"
+                        },
+                        "maxItems": 3,
+                        "minItems": 3,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "center",
+                      "name",
+                      "size"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "size": {
+                  "description": "Its whole extent in metres, width height depth.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "at",
+                "center",
+                "size"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "doing": {
+            "description": "Which step you are on now, counting from 0.",
+            "type": "number"
+          },
+          "refs": {
+            "description": "References to hang on steps. Replaces what a step already carries.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "description": "Which step it belongs to, counting from 0.",
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "image",
+                    "link"
+                  ],
+                  "type": "string"
+                },
+                "label": {
+                  "description": "What it is, in a few words.",
+                  "type": "string"
+                },
+                "url": {
+                  "description": "An http(s) address for a link. For an image, attachment:N for one the user attached or the reference:ID generate_reference answered with -- never an address of your own.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "at",
+                "kind",
+                "label",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "say": {
+            "description": "What the reader sees for this turn, instead of your notes: one or two sentences. Lead with what changed in the scene that they can SEE, and why; then what comes next if it is not obvious -- 'The cliffs were floating above the seabed, so I set them on the fjord floor; next the castle goes on the headland.' Never a bare status line like 'Building walls.', and never that a check found or passed something: say what was wrong or is now right in the scene. Part names as a person says them, and only the numbers they care about, heights and counts. Never code, coordinates, ids, settings or their values, tool or check names, the word script, or how Chisel stores things -- groups, containers, curve points, origins, frames.",
+            "type": "string"
+          },
+          "steps": {
+            "description": "The phases, in order, as titles a person who never wrote code reads as a checklist: 'Rocky headland and the castle's base', never ids, settings or tool names. Omit when only moving on.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "ask_user",
+      "description": "Request a choice from the local user. No response must never be interpreted as consent.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "description": "The answers to offer. Each one a phrase the reader would use themselves, and each clearly a different scene from the others. They are also shown a \"Something else\" field, so you need not leave a choice for it.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "type": "array"
+          },
+          "multiple": {
+            "description": "Whether several of the choices can be true at once. Leave it out for the ordinary question, where they exclude each other (\"interior or exterior\") and one press answers. Set it only where the reader may want more than one (\"which of these matter\"), which costs them a second press to say they are done choosing.",
+            "type": "boolean"
+          },
+          "place": {
+            "description": "Whether to offer a search for a real place beside the choices, for the one question a list cannot settle: WHERE. Set it whenever the ask names a city, a district or a country rather than a site -- \"downtown Manhattan\" is forty blocks, and a run that picks its own coordinates lands on whichever of them the number it invented hit. The reader gets a field they can type an address, a place name or coordinates into, with what the geocoder found under it, and the answer comes back with the coordinates of what they pressed: pass THOSE to add_site rather than the name, since they are exact and a name is looked up again.",
+            "type": "boolean"
+          },
+          "pictures": {
+            "description": "Whether the choices are reference images rather than phrases. Set it to put pictures generate_reference drew to the reader: each choice is then one of the reference:ID values it answered with, and they press the picture that says what they want.",
+            "type": "boolean"
+          },
+          "question": {
+            "description": "One question, in one sentence, in the reader's own words.",
+            "type": "string"
+          },
+          "recommended": {
+            "description": "The choice you would take, copied exactly from choices. Always send it in Plan & Build: a reader who does not answer within their wait gets this one, and the build goes ahead with it.",
+            "type": "string"
+          },
+          "say": {
+            "description": "What the reader sees for this turn, instead of your notes: one or two sentences. Lead with what changed in the scene that they can SEE, and why; then what comes next if it is not obvious -- 'The cliffs were floating above the seabed, so I set them on the fjord floor; next the castle goes on the headland.' Never a bare status line like 'Building walls.', and never that a check found or passed something: say what was wrong or is now right in the scene. Part names as a person says them, and only the numbers they care about, heights and counts. Never code, coordinates, ids, settings or their values, tool or check names, the word script, or how Chisel stores things -- groups, containers, curve points, origins, frames.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "question"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "propose_memory",
+      "description": "Offer a quoted preference for explicit user confirmation. Do not submit guesses or chat history.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "description": "The rule a later run reads, in one sentence and in their words. At most 120 characters.",
+            "type": "string"
+          },
+          "quote": {
+            "description": "Their own words that justify it, copied exactly from a message they sent in this conversation. For a repetition, quote whichever of the two says it more plainly.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "\"project\" (the default) when the repetition is inside this scene: it travels with the file and is forgotten with it. \"global\" only when they have said it holds whatever they build, or you have seen it hold across scenes -- it then rides every future scene, so it is their call rather than a guess from one run.",
+            "enum": [
+              "project",
+              "global"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "note",
+          "quote"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_attachment",
+      "description": "Read an attachment already present in the active scene by ID. No path or network.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The attachment's id, as its message gave it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "export_chat",
+      "description": "Export session-local Chisel tool history only. This does not include other Codex chats.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  ],
+  "functions": [
+    "get_scene",
+    "add_site",
+    "set_site",
+    "probe_site",
+    "probe_ground",
+    "run_edits",
+    "create_node",
+    "update_node",
+    "delete_nodes",
+    "group_nodes",
+    "create_group",
+    "move_nodes",
+    "ungroup_nodes",
+    "duplicate_nodes",
+    "capture_scene_view",
+    "create_wall",
+    "update_wall",
+    "add_opening",
+    "update_opening",
+    "set_room_slab",
+    "set_room_trim",
+    "set_wall_parapet",
+    "set_room_cap",
+    "add_dormer",
+    "update_dormer",
+    "set_wall_aligned",
+    "set_origin",
+    "set_node_flags",
+    "create_curve",
+    "update_curve",
+    "create_extrusion",
+    "create_text",
+    "reshape_solid",
+    "create_form",
+    "loft_curves",
+    "drape_cloth",
+    "shape_sweep",
+    "build_along_path",
+    "punch_pattern",
+    "offset_circuit",
+    "combine_circuits",
+    "shape_terrain_3d",
+    "add_camera",
+    "auto_cameras",
+    "update_camera",
+    "capture_camera_view",
+    "check_layout",
+    "ground",
+    "unbury",
+    "place_on",
+    "attach_to",
+    "align",
+    "distribute",
+    "measure",
+    "contact",
+    "check_view",
+    "move_view",
+    "check_cameras",
+    "set_camera_path",
+    "auto_camera_path",
+    "key_camera_path",
+    "read_camera_paths",
+    "show_camera_path",
+    "select_nodes",
+    "create_tree",
+    "update_tree",
+    "get_tree_joints",
+    "pose_tree_joint",
+    "grow_vine",
+    "set_editor_option",
+    "set_locked",
+    "stamp_terrain",
+    "build_volume",
+    "duplicate_as_instances",
+    "find_control",
+    "arrange_panels",
+    "search_notes",
+    "read_shape_params",
+    "get_iterations",
+    "read_iteration_image",
+    "list_pictures",
+    "read_picture",
+    "read_reference_depth",
+    "compare_silhouette",
+    "list_kit",
+    "place_kit",
+    "wfc_layout",
+    "street_layout",
+    "edit_kit",
+    "list_project_kits",
+    "import_kit_piece",
+    "search_kits",
+    "get_kit",
+    "dress_layout",
+    "create_iteration",
+    "set_iteration_style",
+    "update_iteration",
+    "check_edits"
+  ]
+}

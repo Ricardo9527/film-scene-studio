@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-B0Z9INg1.js";import{t}from"./jsx-runtime-B74pBk57.js";var n=e(t(),1);function r(e){return(0,n.jsx)(`div`,{"aria-hidden":!0,...e,"data-ui":`skeleton`})}export{r as t};

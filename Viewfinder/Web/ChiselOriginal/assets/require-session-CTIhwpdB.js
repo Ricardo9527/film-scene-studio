@@ -1,0 +1,1 @@
+import{t as e}from"./createMiddleware-BkrUKrnZ.js";var t=`Sign in to Atlas to use this.`,n=e({type:`function`});export{n,t};

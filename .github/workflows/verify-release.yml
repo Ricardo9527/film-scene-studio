@@ -10,29 +10,52 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install SHA-256 checked ZIP and test embedded stdio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify Windows ZIP, offline example and MCP
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:CODEX_HOME = Join-Path $env:RUNNER_TEMP 'test-codex'
-          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'local'
           $env:FILM_SCENE_SERVICE_FILE = Join-Path $env:RUNNER_TEMP 'mcp.json'
-          & .\scripts\install-windows.ps1
-          $app = Join-Path $env:LOCALAPPDATA 'Programs\Film Scene Viewfinder 0.2.5\Film Scene Viewfinder.exe'
+          & .\scripts\install-windows.ps1 -WithMCP
           $cfg = Join-Path $env:CODEX_HOME 'config.toml'
-          if (!(Select-String -LiteralPath $cfg -SimpleMatch '[mcp_servers.film_scene_viewfinder]')) { throw 'Not registered' }
+          if (!(Select-String -LiteralPath $cfg -SimpleMatch '[mcp_servers.film_scene]')) { throw 'Not registered' }
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Film Scene Studio 0.3.13\Film Scene Studio.exe'
           node scripts/verify-live.cjs $app
-          if ($LASTEXITCODE -ne 0) { throw 'MCP live verification failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'MCP verification failed' }
+      - name: Verify installer hash
+        shell: pwsh
+        run: |
+          $file = 'Film-Scene-Studio-0.3.13-Setup-x64.exe'
+          Invoke-WebRequest "https://github.com/Ricardo9527/film-scene-studio/releases/download/v0.3.13/$file" -OutFile $file
+          if ((Get-Content SHA256SUMS.txt) -notcontains ((Get-FileHash $file).Hash + "  $file")) { throw 'Installer SHA-256 mismatch' }
   mac:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install arm64 ZIP and test embedded stdio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify both Mac ZIPs, signatures and offline MCP
         run: |
+          set -euo pipefail
           export CODEX_HOME="$RUNNER_TEMP/test-codex"
           export FILM_SCENE_SERVICE_FILE="$RUNNER_TEMP/service.json"
-          bash scripts/install-mac.sh
-          grep -F '[mcp_servers.film_scene_viewfinder]' "$CODEX_HOME/config.toml"
-          node scripts/verify-live.cjs "$HOME/Applications/Film Scene Viewfinder 0.2.5.app/Contents/MacOS/Film Scene Viewfinder"
+          base="https://github.com/Ricardo9527/film-scene-studio/releases/download/v0.3.13"
+          for variant in mac mac-system; do
+            file="Film-Scene-Studio-0.3.13-$variant-arm64.zip"
+            curl -fsSL "$base/$file" -o "$file"
+            grep -F "  $file" SHA256SUMS.txt | shasum -a 256 --check
+            ditto -xk "$file" "$RUNNER_TEMP/$variant"
+            app="$RUNNER_TEMP/$variant/Film Scene Studio.app"
+            codesign --verify --deep --strict "$app"
+            node scripts/setup.cjs --server "$app/Contents/Resources/MCP/server.mjs" --check
+          done
+          variant=mac-system
+          if [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 27 ]]; then variant=mac; fi
+          bash scripts/install-mac.sh --archive "Film-Scene-Studio-0.3.13-$variant-arm64.zip" --with-mcp
+          grep -F '[mcp_servers.film_scene]' "$CODEX_HOME/config.toml"

@@ -1,0 +1,1 @@
+var e=(e,t)=>new Response(new Blob([e]).stream().pipeThrough(t)).arrayBuffer();async function t(t){let n=new Uint8Array(t);if(n[0]!==31||n[1]!==139)return t;let r=new Uint8Array(await e(n,new DecompressionStream(`gzip`))),i=r[14]??0;return i&64?(r[14]=i&-65,e(r,new CompressionStream(`gzip`))):t}export{t};

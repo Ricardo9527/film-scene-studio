@@ -1,0 +1,79 @@
+#dlg.viDialog,#dlg.playerDlg{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;background:var(--surround,#101113)}
+.viDialog .dlgHead,.viDialog .dlgFoot{display:none}.viDialog>.dlgBody,.playerDlg>.dlgBody{flex:1;overflow:hidden;display:block;padding:0}
+.viActive #view,.viActive #splash{pointer-events:none}
+.viSpace,.mvContent{position:relative;display:flex;align-items:stretch;color:var(--text);height:100%;width:100%;background:#0e0f11;min-width:0;min-height:0}
+.viInline{position:absolute;inset:0;z-index:5;background:#0e0f1166;isolation:isolate}
+.viActive #pip{z-index:6;max-width:24%;bottom:12px;right:12px}
+.viActive:has(.withLook) #pip{display:none}
+.viBoard,.mvLeft{position:relative;min-width:0;overflow:hidden;flex:1;isolation:isolate}
+.viBoard{container:board / inline-size}
+.viStack{position:absolute;left:50%;transform:translate(-50%,-50%);isolation:isolate;overflow:hidden;background:#101113;touch-action:none;cursor:crosshair}
+.viStack canvas,.viDark{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.viDark{background:#000;pointer-events:none}.viAux,.viOther,.viLabel{pointer-events:none}
+.viStack.side .viBase,.viStack.side .viOther{width:50%}.viStack.side .viOther{left:50%}
+.viLabel{position:absolute;background:#131417db;color:white;border-radius:3px;padding:4px 6px;font:11px var(--mono)}
+.viDivider{position:absolute;top:0;bottom:0;width:1px;background:white;cursor:ew-resize}
+.viDivider:after{content:'↔';position:absolute;top:50%;left:0;transform:translate(-50%,-50%);border:1px solid #fff8;border-radius:50%;width:27px;height:27px;color:white;background:#161719;display:grid;place-items:center}
+.viTop,.mvTop,.viChip,.viPower,.viStepper,.mvControls,.viThumbs{display:flex;align-items:center;gap:7px}
+.viTop{position:absolute;z-index:2;top:12px;left:15px;right:12px;pointer-events:none}
+.viTop span,.viTop small{padding:4px 7px;background:#11121496;color:#e5e8ed;font-size:11px;letter-spacing:.02em;border-radius:4px}
+.viTop small{opacity:.84}.viTop button{pointer-events:auto;background:#111214bd;color:white}
+.viTools{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:5px;max-width:100%}
+.viWithThumbs .viTools{bottom:103px}.viChip{padding:3px 5px;gap:4px;background:#1b1b1eee;box-shadow:0 4px 10px #0005;border:1px solid #ffffff16;border-radius:8px;color:#ddd;white-space:nowrap;backdrop-filter:blur(16px)}
+.viChip button,.viStepper button{height:24px;font-size:11.5px;padding-inline:5px;gap:4px}
+.viChip .ib{width:25px;color:#c7c8cc}.viChip img{width:24px;height:15px;object-fit:cover;border-radius:2px}.viChip .viLayer{background:#ffffff12}
+.viPower{gap:4px;cursor:ew-resize}.viPower input[type=range]{width:60px;accent-color:#d7d7d8}.viPower output{font:10px var(--mono);padding-right:4px}
+.viStepper{font-size:11px;gap:2px;padding-left:4px}.viStepper .mono{font-size:11px}.viNav .sep{margin-inline:2px}
+.viThumbs{position:absolute;bottom:0;width:100%;overflow-x:auto;justify-content:safe center;gap:9px;padding:11px;background:#17181b}
+.viThumb{position:relative;overflow:hidden;width:116px;height:65px;padding:0;display:block}
+.viThumb img{width:100%;height:100%;object-fit:cover}.viThumb span{position:absolute;left:5px;top:5px;padding:1px 4px;border-radius:3px;background:#101113de;font:10px var(--mono);color:white}
+.viThumb.isPicked{outline:2px solid var(--warm);outline-offset:1px}
+.viZen .viTop,.viZen .viTools,.viZen .viThumbs,.viZen .lookHolder{display:none}
+#pop.viMenu .segments{margin:5px 0}#pop.viMenu .sel{width:100%;display:block}
+#pop.viMenu .option{height:30px}
+.lookHolder{display:flex;flex-direction:column;flex:none;width:clamp(270px,23vw,355px);min-height:0;background:var(--pane);border-left:1px solid var(--edge)}
+:is(.viBoard,#photoTools) .viTools .qFile .qDownloads{width:20px;padding:0;margin-left:-4px;margin-right:2px}
+.viLookBody{min-height:0;flex:1}
+#takeFrame{width:100%;height:100%;position:absolute;inset:0;z-index:1}#guides{z-index:2}
+.mvLeft{display:flex;flex-direction:column}.mvTop,.mvControls{background:var(--pane);padding:7px 11px}
+.mvStage{min-height:0;flex:1;position:relative;background:black;display:grid;place-items:center}
+.mvStage canvas{max-width:100%;max-height:100%;position:absolute;width:100%;height:100%;object-fit:contain}
+#mvError:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;text-align:center}
+@media(hover:hover) and (pointer:fine){
+ .mvLeft:not(:hover):not(:focus-within) .mvControls .mvStep{opacity:0;pointer-events:none}
+}
+.mvControls [type=range]{flex:1}.mvControls .number{background:var(--well,#111);height:27px;width:55px;padding:4px}
+.mvTop .sel{max-width:40%}.mvTop #moviePose{font-family:var(--mono)}
+.takeList{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}.takeList img{height:23px;aspect-ratio:16/9;object-fit:cover}
+@container board (max-width:520px){.viTop small{display:none}.viTools{gap:2px}.viChip,.viStepper{gap:0}.viStepper .ib{width:20px}}
+@media(max-width:900px){.viSpace.withLook,.mvContent:has(.lookHolder){flex-direction:column}.lookHolder{width:100%;height:44%;max-height:45dvh}.mvTop #moviePose{display:none}.viInline.withLook .viTools{bottom:3px}.viInline.withLook .viNav{display:none}.viInline.withLook .viTop span,.viInline.withLook .viPower{display:none}.playerDlg .dlgFoot{flex-wrap:wrap;justify-content:center}}
+.viLoading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:6px 12px;color:#fff;background:#161718bd;border-radius:5px;pointer-events:none}
+.viInline{background:#101113}
+.viSpace .viTools{z-index:3}
+.viDialog #pop,.assetDlg #pop{position:fixed;z-index:20}
+#mvParams{position:absolute;z-index:3;top:13px;right:14px;margin-left:14px;background:#101113de;border:1px solid #ffffff1f;padding:13px 17px;line-height:1.75;max-height:90%;font:12px/1.85 var(--mono);overflow:auto;border-radius:7px;box-shadow:0 3px 11px #0005}
+#mvParams b{font-size:13px;letter-spacing:.02em}
+#movieEstimate small{font:11px var(--mono)}
+@media(max-width:800px){.mvTop button span{display:none}.mvTop{gap:3px}#mvParams{font-size:10px}}
+
+.viReview{flex-direction:column}
+.viReview>header,.viReview>footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;flex:none;background:var(--pane);gap:12px;padding:8px 14px;font-size:13px}
+.viReview>header{border-bottom:1px solid var(--line)}
+.viReview>footer{border-top:1px solid var(--line)}
+.viReview>header>div:last-child,.viReview>footer>div:last-child{grid-column:3;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.viReview .segments button{min-width:68px;height:24px}
+.viReview .viHint{color:var(--faint);font-size:12px}
+.viReview footer .primary{height:32px;padding-inline:16px}
+.viReview .viStack{top:50%;cursor:ew-resize}
+.viReview .viDivider{pointer-events:none}
+.viReview .viDivider:focus-visible{outline:0;box-shadow:0 0 3px #0008}
+.viReview .viBefore,.viReview .viAfter{position:absolute;top:12px;padding:4px 8px;border-radius:4px;color:#fff;background:#101113bd;font-size:12px;pointer-events:none}
+.viReview .viBefore{left:12px}.viReview .viAfter{right:12px}
+.viReview .viCloud{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.viReview .viCloud:active{cursor:grabbing}
+@media(max-width:550px){
+ .viReview>header,.viReview>footer{display:flex;justify-content:space-between;gap:4px;padding-inline:6px}
+ .viReview>header .trim,.viReview .viHint{display:none}
+ .viReview>footer>div:last-child{margin-left:auto;gap:3px}
+ .viReview .segments button{min-width:52px}
+}

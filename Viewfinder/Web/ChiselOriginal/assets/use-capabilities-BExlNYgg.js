@@ -1,0 +1,1 @@
+import{f as e,o as t}from"./selected-account-C14_VrqO.js";import{i as n}from"./context-B6Cn5ULc.js";import{r}from"./marble5-CLVmYZmf.js";function i(){let i=n(),{account:a}=t(),{data:o}=e(r(i,a));return o}export{i as t};

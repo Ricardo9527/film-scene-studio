@@ -1,0 +1,1 @@
+import{t as e}from"./preload-helper-Czpn1I53.js";var t={type:`sync`,importFFI:()=>e(()=>import(`./ffi-4V2b7xu3.js`).then(e=>e.QuickJSFFI),[]),importModuleLoader:()=>e(()=>import(`./emscripten-module.browser-BdAREQyj.js`).then(e=>e.default),[])};export{t as default};

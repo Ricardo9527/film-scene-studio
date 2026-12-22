@@ -1,0 +1,12 @@
+/inspect/
+/node_modules/
+/tests/motion-deps/node_modules/
+/tests/motion-deps/cache/
+/tests/motion-test-*.mp4
+/tests/motion-test-*.gif
+/Film Scene · 竹林茶楼.html
+/原版同机位对照.html
+.DS_Store
+
+/.example/
+/dist/

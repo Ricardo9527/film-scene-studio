@@ -1,0 +1,57 @@
+/* From Viewfinder Web/index.html. */
+#coverage {
+  --base:oklch(16% .001 70); --neutral:oklch(99.2% 0 70); --accent:var(--neutral);
+  position:absolute; bottom:8px; right:8px; z-index:2; pointer-events:none;
+  color:var(--neutral); user-select:none;
+}
+#coverage[data-status=good] { --coverage-fill:oklch(72% .13 153) }
+#coverage[data-status=unseen] { --accent:oklch(70% 0 70); --coverage-fill:oklch(78% .16 80) }
+#coverage figure {
+  position:relative; margin:0 0 8px; width:256px; padding:14px 10px; isolation:isolate;
+  transform-origin:bottom right; animation:reveal .2s ease-out;
+}
+#coverage figure::before {
+  content:""; position:absolute; inset:-24px; z-index:-1;
+  background:radial-gradient(ellipse closest-side,color-mix(in oklab,var(--base) 70%,transparent),
+    color-mix(in oklab,var(--base) 40%,transparent) 40%,transparent);
+}
+#coverage figure svg {
+  display:block; width:100%; aspect-ratio:1;
+  mask-image:radial-gradient(ellipse closest-side,black 55%,transparent);
+}
+#coverage button {
+  --pigment:var(--base); pointer-events:auto; display:flex; margin-left:auto; align-items:center;
+  cursor:pointer; height:32px; width:32px; padding:0; border:0; border-radius:16px; overflow:hidden;
+  color:var(--accent); background:color-mix(in oklab,var(--pigment) 72%,transparent);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  box-shadow:0 0 0 .5px color-mix(in oklab,var(--pigment),white 13%),0 4px 6px -1px var(--drop),0 2px 4px -2px var(--drop);
+  transition:width .2s ease-out,color .2s ease-out,background-color .2s ease-out;
+}
+#coverage:is([data-status=good],[data-status=unseen]) button[aria-expanded=false] {
+  --pigment:color-mix(in oklab,var(--base),currentColor 21%);
+}
+#coverage button:focus-visible { outline:2px solid var(--focus); outline-offset:2px }
+#coverage button[aria-expanded=true] { width:256px; color:var(--neutral) }
+#coverage button svg { flex:none; margin:8px }
+#coverage button path { transition:opacity .15s }
+#coverage .cross, #coverage button[aria-expanded=true]:is(:hover,:focus-visible) .icon { opacity:0 }
+#coverage button[aria-expanded=true]:is(:hover,:focus-visible) .cross { opacity:1 }
+#coverage .meter, #coverage .face, #coverage .live { color:var(--accent) }
+#coverage .meter {
+  display:flex; align-items:center; min-width:0; flex:1; gap:10px; padding-right:10px;
+  animation:reveal .15s .075s backwards; font:500 12px -apple-system,sans-serif; font-variant-numeric:tabular-nums;
+}
+#coverage button[aria-expanded=false] .meter { display:none }
+#coverage .track { height:4px; flex:1; border-radius:2px; background:color-mix(in oklab,currentColor 15%,transparent) }
+#coverage .fill { display:block; border-radius:2px; height:100%; background:var(--coverage-fill,currentColor); transition:width .2s ease-out }
+@keyframes reveal { from { opacity:0; transform:scale(.9) } }
+@media (prefers-reduced-motion:reduce) { #coverage * { animation:none !important; transition:none !important } }
+
+#coverage button{height:32px;gap:0;padding:0;box-sizing:border-box}
+#coverage .fill{flex:none;overflow:visible;min-width:0}
+#coverage .track{overflow:hidden}
+#coverage figure,#coverage figure *{pointer-events:none}
+#coverage figure svg{max-height:min(40vh,236px)}
+#stage.viActive #coverage{display:none}
+#stage:has(#coverage:not([hidden]) button[aria-expanded=false]) #pip{bottom:50px}
+#stage:has(#coverage:not([hidden]) button[aria-expanded=true]) #pip{right:auto;left:16px;bottom:16px}

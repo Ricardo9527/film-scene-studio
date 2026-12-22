@@ -1,6 +1,6 @@
-Film Scene Viewfinder 0.2.5 — Third-party notices
+Film Scene Studio 0.3.13 — Third-party notices
 
-Third-party works retain their respective licenses. Electron and Chromium notices are included in the desktop distribution. See also Codec-notices.md.
+Third-party works retain their respective licenses. Electron and Chromium notices are included in the desktop distribution.
 
 
 ===== fflate 0.8.4 · https://www.npmjs.com/package/fflate/v/0.8.4 =====

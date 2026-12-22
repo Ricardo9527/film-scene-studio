@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-B0Z9INg1.js";import{t}from"./jsx-runtime-B74pBk57.js";var n=e(t(),1);function r({variant:e=`default`,...t}){return(0,n.jsx)(`textarea`,{...t,"data-slot":`textarea`,"data-ui":`text-field`,"data-variant":e})}export{r as t};

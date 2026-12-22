@@ -1,0 +1,17 @@
+aperture panel-left panel-right chevron-left chevron-down chevron-right chevron-up chevrons-up-down
+arrow-left arrow-right arrow-up-right arrow-down-to-line arrow-up-from-line arrow-down-up
+camera video film gallery-horizontal-end images grid-2x2 grid-3x3 boxes box diamond diamond-plus
+focus scan scan-line scan-eye fullscreen expand maximize maximize-2 minimize-2 shrink crosshair plus minus x
+eye eye-off lock lock-open rotate-ccw rotate-cw undo-2 redo-2 refresh-cw
+image image-plus copy files folder folder-open file-down download pencil type trash-2 check check-check
+settings-2 sliders-horizontal list-filter list list-checks list-video circle-help info search ellipsis
+compass move move-3d axis-3d move-horizontal orbit rotate-3d maximize ruler scaling flip-horizontal-2 mouse-pointer-2
+map map-pin navigation footprints person-standing sun moon layers cloud cloud-off sparkles wand-sparkles
+triangle route spline chart-spline clock clock-3 timer history play pause circle-play step-forward step-back
+skip-back skip-forward repeat repeat-2 view picture-in-picture-2 star star-off bookmark save keyboard
+layout-grid gallery-horizontal square split album radar blend hexagon square-dashed
+circle circle-dot dot target image-down unfold-horizontal stretch-horizontal frame folder-down
+panel-bottom panel-bottom-open panel-bottom-close hard-drive file-image folder-plus replace code-xml
+chart-no-axes-gantt component circle-check circle-alert circle-dashed loader-circle
+circle-plus square-stack mouse hand sticky-note archive filter link link-2
+clipboard

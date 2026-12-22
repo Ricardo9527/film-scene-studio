@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; img-src data: blob:; worker-src blob: data:; media-src blob: data:; object-src 'none'; connect-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>竹林茶楼 · Film Scene</title>
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#191a1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1b1d' rx='6'/%3E%3Cpath fill='%23efc45c' d='M6 6h21l-3 5H6zm0 8h16l-3 5H6zm0 8h10l-3 5H6z'/%3E%3C/svg%3E">
+<style>/*style*/</style>
+</head>
+<body>
+<div id="app">
+<header id="top" aria-label="工程"></header>
+<main id="desk">
+<aside id="left" aria-label="场景导航"><nav id="leftTabs"></nav><div id="leftBody" class="fill"></div>
+<div id="mapWrap"><div id="mapHead"></div><div id="mapBox"><canvas id="mapDots" aria-hidden="true"></canvas><div id="mapPins"></div></div></div>
+</aside>
+<section id="middle" aria-label="取景">
+  <div id="modes"></div>
+  <div id="stage" tabindex="0" aria-label="场景视口，拖动环绕，滚轮变焦，K 记录">
+    <div id="view"><canvas id="world"></canvas><canvas id="plan" hidden></canvas>
+      <div id="gate"><div id="guides"></div></div>
+      <div id="coverage" hidden>
+  <figure id="coverage-map" hidden>
+    <svg role="img" aria-label="等距场景范围、机位视锥与取景重叠" viewBox="-.6 -.6 1.2 1.2" fill="none" stroke="currentColor">
+      <g class="bounds" opacity=".14"></g>
+      <g class="references" stroke-linejoin="round"></g>
+      <g class="links" stroke-linecap="round" stroke-dasharray="2 3"></g>
+      <path class="face" fill="currentColor" fill-opacity=".16" stroke="none"/>
+      <path class="live" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </figure>
+  <button type="button" aria-expanded="false" aria-controls="coverage-map" aria-label="展开取景覆盖率">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path class="icon" d="M14 2.75h2 M21.25 8v2 M15.25 15.25h-3.5a3 3 0 0 1-3-3v-3.5 M19 2.75A2.25 2.25 0 0 1 21.25 5 M21.25 13A2.25 2.25 0 0 1 19 15.25 M8.75 5A2.25 2.25 0 0 1 11 2.75 M2.75 14v2 M10 21.25H8 M15.25 15.25v-3.5a3 3 0 0 0-3-3h-3.5 M5 21.25A2.25 2.25 0 0 1 2.75 19 M15.25 19A2.25 2.25 0 0 1 13 21.25 M2.75 11A2.25 2.25 0 0 1 5 8.75"/>
+      <path class="cross" d="M6 6l12 12M6 18L18 6"/>
+    </svg>
+    <span class="meter" aria-hidden="true"><span class="track"><span class="fill"></span></span><span class="value"></span></span>
+  </button>
+</div>
+    </div>
+    <div id="readout" aria-hidden="true"></div>
+    <div id="pip" hidden><canvas id="pipImage"></canvas><div id="pipLabel"></div></div>
+    <div id="splash" role="status"><i></i>载入竹林茶楼</div>
+  </div>
+  <div id="lens"></div>
+</section>
+<aside id="right" aria-label="检查器">
+  <nav id="rightTabs"></nav><div id="rightBody" class="fill"></div>
+  <div id="settingsAux"></div>
+</aside>
+<section id="lower" aria-label="拍摄工作区">
+  <div id="dockBar"></div>
+  <div id="dockBody"></div>
+  <div id="rightBottom" aria-label="渲染"></div>
+</section>
+</main>
+</div>
+<div id="shade" hidden></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div id="pop" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请使用支持 JavaScript 的浏览器打开本地原型。</noscript>
+<!--assets-->
+<script>/*app*/</script>
+</body></html>

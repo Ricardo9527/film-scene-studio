@@ -1,0 +1,51 @@
+.crumb,.project,.sceneName,.crumb .trim{min-width:0}.crumb{flex-shrink:1}.project,.sceneName{flex-shrink:1;max-width:22vw}.projectPop{width:232px}.projectPop button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.jobsBtn{position:relative}#jobCount{position:absolute;right:-4px;top:-1px;background:#e56c53;color:white;min-width:13px;font:10px var(--mono);border-radius:6px;text-align:center;padding:1px}
+.jobPromptLine,.styleRow,.homeHero,.importRow,.libTop,#libFoot,.libSearch,.regionRow,.splatItem,.libFilter,.importImages{display:flex;align-items:center;gap:8px;min-width:0}
+.jobPromptLine{font-size:11px;color:var(--faint);margin-top:-2px}.styleRow{color:#bcc0c8}
+.stylePic{width:100%;padding:0;aspect-ratio:16/9;height:auto;overflow:hidden}.stylePic img{width:100%;height:100%;object-fit:cover}
+.styleRow .stylePic{width:56px;height:30px;border-radius:4px}
+.styleGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.jobRow{padding:10px;border:1px solid var(--line);border-radius:7px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#jobCount:empty{display:none}.jobDetail small{font-size:11px;white-space:nowrap}
+#splash{z-index:4}.seed input{width:98px}.seed .ib{width:25px}
+#dlg.homeDlg{width:min(88vw,830px)}.homeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:15px}
+.homeCard,.assetCard{position:relative;min-width:0;overflow:hidden;border-radius:7px;border:1px solid var(--line);background:#181a1d}
+.homeCard.here,.assetCard.chosen{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+.homeFace,.assetMain{display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;padding:0;gap:0;text-align:left}
+.homeFace>img,.emptyPhoto,.assetImage,.importImages img{width:100%;aspect-ratio:16/9;object-fit:cover;min-height:0}.emptyPhoto{display:grid;place-items:center}
+.homeFace>div:last-child,.assetCaption{display:flex;flex-direction:column;gap:5px;padding:10px 12px}
+.homeFace>div:last-child{padding-right:42px}.moreAsset,.sceneMore{position:absolute;right:8px;bottom:10px;color:#ddd}
+.dropHere{height:auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px;min-height:140px;gap:10px;border:1px dashed #ffffff30;border-radius:7px;background:var(--hover);white-space:normal}
+.importChoice{min-height:48px;height:auto;padding:10px;display:flex;align-items:center;text-align:left;gap:12px}
+.importChoice span{display:flex;flex-direction:column;gap:3px;white-space:normal}
+.importRow{flex-wrap:wrap}.importImages{overflow:auto}.importImages img{height:74px;width:auto;border-radius:4px}
+.exportGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:max-content}.checkRow:has(:disabled){opacity:.4}
+#dlg.cmdBox{align-self:flex-start;margin-top:12vh}#commands{display:flex;flex-direction:column;max-height:50vh;overflow:auto;gap:1px}
+#dlg.assetDlg{width:min(1130px,95vw);height:min(790px,90dvh)}
+.assetDlg .dlgBody{overflow:hidden;flex:1}.libTop{flex-wrap:wrap;flex:none}
+.libTop .sel{width:auto;max-width:155px}.libTop input[type=range]{width:82px}
+.libSearch{height:29px;border-radius:5px;background:#151719;padding:0 8px;color:#aaa}.libSearch input{width:95px;font-size:12px}
+.libItems{display:grid;gap:14px;padding:3px;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(var(--assetWidth,175px),100%),1fr));overflow:auto;min-height:0;overscroll-behavior:contain}
+.libItems.list{display:flex;flex-direction:column;gap:5px}.libItems.list .assetCard{flex:none}
+.libItems.list .assetMain{flex-direction:row;align-items:center;justify-content:flex-start}.libItems.list .assetImage{width:120px;flex:none}
+.libItems.strip{display:flex;flex:1;align-items:center;scroll-snap-type:x mandatory}
+.libItems.strip .assetCard{width:min(78%,735px);flex:none;scroll-snap-align:center}
+.libItems .empty{grid-column:1/-1}.assetImage{position:relative;overflow:hidden}
+.assetImage img{width:100%;height:100%;object-fit:cover;display:block}.assetImage span{position:absolute;top:7px;left:7px;padding:3px 6px;border-radius:4px;background:#08090bbd;color:white;display:flex;gap:4px;align-items:center;font:10.5px var(--mono)}
+.assetImage .adopted{top:auto;bottom:5px;background:#ebbe62;color:black}
+.assetCard>.ib:not(.moreAsset){width:25px;height:25px;position:absolute;top:6px;right:6px;background:#1119;color:white}
+.assetCard .fav svg{color:var(--warm);fill:var(--warm)}
+.assetCaption{padding:9px 32px 9px 10px;gap:2px;min-width:0}.assetCaption b{font-size:12px}.assetCaption small{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#libFoot{flex:1;flex-wrap:wrap}.libFilter{color:#c0c2c7}.libFilter button{font-size:11px}
+.splatItem .option{flex:1;min-width:0}.splatItem .option span{overflow:hidden;text-overflow:ellipsis}
+#dlg.splatRegion{margin-right:18px;width:min(380px,92vw)}.splatRegion::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.regionRow{gap:5px}.regionRow label{display:flex;align-items:center;gap:3px;min-width:0;font:11px var(--mono);color:var(--faint)}.regionRow>span{flex:none}
+.regionRow input{background:#131416;height:26px;padding:3px 5px;border-radius:4px;color:var(--text);width:100%}
+#regionBox{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;fill:none;stroke:#efc263;stroke-width:1.4;filter:drop-shadow(0 0 2px #000)}
+@media(max-width:680px){.libTop{gap:4px}.libTop .sel{min-width:62px;max-width:110px}.libItems.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.libTop input[type=range]{display:none}.assetCaption small{display:none}.topSearch{display:none}.crumb .sceneName{max-width:17vw}.crumb .project{max-width:26vw}}
+#emptyStart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1b1e22f5;border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 32px #0003;max-width:94%;padding:12px 15px;z-index:3}
+#emptyStart>div{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+#emptyStart>.full{color:var(--faint);font-size:12px}
+#emptyStart>.full:hover{color:white}
+#dlg:has(#projectValue) .dlgBody{min-height:94px}
+#replayImage{width:100%;height:auto;max-height:60vh;object-fit:contain;background:#101113}

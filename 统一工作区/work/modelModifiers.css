@@ -1,0 +1,80 @@
+/* Match the compact native visibility and repetition rows, within the shared inspector. */
+.mdMod {min-width:0;display:flex;gap:8px;align-items:center;font-size:11.5px;color:#b5b8be}
+.mdMod .toggle {font-size:11.5px;height:24px;min-height:24px}
+.mdMod .toggle small {font-size:10.5px;margin-left:3px}
+.mdMod .toggle[disabled] {pointer-events:none}
+.mdModSeg {display:flex;flex:1;min-width:0;gap:2px;padding:2px;border-radius:5px;background:#ffffff08}
+.mdModSeg button {width:0;flex:1;min-width:0;min-height:20px;height:20px;font-size:11px;letter-spacing:0;padding:0 2px;color:#94979d;border-radius:4px}
+.mdModSeg button[aria-pressed=true] {color:var(--ink);background:#ffffff0d;box-shadow:inset 0 0 0 .5px #ffffff21;font-weight:600}
+.mdModSeg.dim button:not(:hover):not(:focus-visible) {opacity:.5}
+.mdModAxis>span {flex:0 0 34px}
+.mdModAxis .mdModClip,.mdModRef .ib {width:22px;height:22px;border-radius:4px;color:var(--dim)}
+.mdModAxis .mdModClip[aria-pressed=true],.mdModRef .ib.on {color:var(--ink);background-color:#ffffff0e}
+.mdModAxis .toggle.mdModEnable {width:29px;flex:none;justify-content:center}
+.mdModOrigin {align-items:stretch;flex-direction:column;gap:4px;padding-bottom:2px}
+.mdModRef {gap:4px;min-height:24px}
+.mdModRef .trim {flex:1;color:var(--ink);text-align:right}
+.mdModRef .missing {color:var(--dim);text-decoration:line-through}
+.mdModDetail {font-size:10.5px;font-weight:400;line-height:1;margin-left:auto;color:var(--faint)}
+.mdModNotice {line-height:1.55;color:var(--faint);font-size:11.5px;margin-top:2px}
+.mdModNotice span {display:block;color:var(--text)}
+.mdModSlider {flex-direction:column;gap:1px;align-items:stretch}
+.mdModLabel,.mdModLabel label {display:flex;align-items:center;justify-content:space-between;line-height:1.3}
+.mdModLabel label {font:11px var(--mono);color:var(--ink)}
+.mdModLabel input {width:46px;padding:0;text-align:right;line-height:18px;appearance:textfield;-moz-appearance:textfield}
+.mdModLabel input:is(:hover,:focus) {border-radius:3px;background-color:#ffffff08}
+.mdModLabel input:focus {outline:1px solid var(--warm)}
+.mdModLabel input::-webkit-inner-spin-button,.mdModLabel input::-webkit-outer-spin-button {appearance:none;-webkit-appearance:none}
+.mdModSlider input[type=range] {width:100%;height:14px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.mdModSlider input[type=range]::-webkit-slider-runnable-track {background:linear-gradient(90deg,#e9eaed var(--pct),#ffffff1b var(--pct));height:4px;border-radius:4px}
+.mdModSlider input[type=range]::-moz-range-track {background:linear-gradient(90deg,#e9eaed var(--pct),#ffffff1b var(--pct));height:4px;border-radius:4px}
+.mdModSlider input[type=range]::-webkit-slider-thumb {width:15px;height:12px;border-radius:8px;background:#fff;box-shadow:0 1px 3px #0004;appearance:none;-webkit-appearance:none;margin-top:-4px}
+.mdModSlider input[type=range]::-moz-range-thumb {width:15px;height:12px;border-radius:8px;background:#fff;box-shadow:0 1px 3px #0004;border:none}
+
+/* Native construction controls. Scope these rules to the white model panel. */
+.mdPanel .mcLine,.mdPanel .mcStop,.mdPanel .mcGraphHead {display:flex;align-items:center;gap:6px;min-width:0}
+.mcLine {font-size:11.5px;color:#b5b8be}
+.mcLine .sub,.mdPanel .mcAdd {font-size:11.5px;height:25px;padding:0 5px;gap:4px}
+.mcLine .sub {flex:1;width:0;min-width:0}
+.mcActions .sub:has(.diamond) {flex:1.35}
+.mcLine button.toggle {width:29px;flex:none;justify-content:center}
+.mcInset>span,.mcScale>span:first-child {margin-right:auto}
+.mcInset .mcNumber {flex-basis:87px}
+.mcOffset .mcNumber {flex-basis:96px}
+.mcScale .mono {min-width:56px;text-align:center;color:var(--ink);font-size:11px}
+.mcNumber {display:flex;align-items:center;gap:4px;flex:0 0 74px;min-width:0;cursor:ew-resize;color:var(--faint);background:#101113;border-radius:5px;border:1px solid var(--md-line);padding:0 5px;min-height:24px}
+.mcNumber:focus-within {border-color:var(--warm)}
+.mcNumber:has(:disabled) {opacity:.48;cursor:default}
+.mcNumber>span {font-size:10.5px}
+.mcNumber input.number {flex:1;width:0;min-width:0;padding:0;cursor:inherit;font-size:11px;appearance:textfield;-moz-appearance:textfield;text-align:right;color:var(--ink)}
+.mcNumber input.number:focus {outline:none;cursor:text}
+.mcNumber input::-webkit-inner-spin-button,.mcNumber input::-webkit-outer-spin-button {appearance:none;-webkit-appearance:none}
+.mcStop {padding:4px 3px;border-radius:5px;color:var(--text);font-size:11px;margin-bottom:1px}
+.mcStop[aria-selected=true] {background:#ffffff0b;box-shadow:inset 0 0 0 .5px var(--line)}
+.mcStop button.ib,.mcStop .mcSelect,.mcGraphHead .ib {height:22px;width:22px;padding:0}
+.mcStop .mcSelect {width:14px;font:11px var(--mono);color:var(--faint)}
+.mcPosition {display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+.mcPosition>span {display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:10.5px;line-height:14px;color:var(--faint)}
+.mcPosition output {font:10.5px var(--mono);color:var(--ink)}
+.mcPosition input[type=range] {appearance:none;-webkit-appearance:none;width:100%;height:14px;background:transparent}
+.mcPosition input::-webkit-slider-runnable-track {height:4px;background:linear-gradient(90deg,#ececee var(--pct),#ffffff1b var(--pct));border-radius:3px}
+.mcPosition input::-webkit-slider-thumb {height:11px;width:14px;border-radius:7px;background:#fff;box-shadow:0 1px 4px #0003;appearance:none;-webkit-appearance:none;margin-top:-3.5px}
+.mcPosition input::-moz-range-track {height:4px;background:linear-gradient(90deg,#ececee var(--pct),#ffffff1b var(--pct));border-radius:3px}
+.mcPosition input::-moz-range-thumb {height:11px;width:14px;border-radius:7px;background:#fff;box-shadow:0 1px 4px #0003;border:0}
+.mdPanel .mcAdd {width:100%;padding:0 9px}
+.mcGraphHead {font-size:11.5px;justify-content:space-between;color:#b5b8be;margin-bottom:3px}
+.mcGraph {display:block;width:100%;height:168px;background:#111214;cursor:crosshair;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);touch-action:none}
+.mcGraph.mcSlope {height:96px}
+.mcGraph * {fill:none;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:#ececee}
+.mcGraph circle {fill:var(--bar);cursor:grab}
+.mcGraph circle.picked,.mcGraph circle:hover {stroke:var(--warm);stroke-width:1.8}
+.mcGraph .mcGrid {stroke:#ffffff18;stroke-width:.5}
+.mcGraph .mcGuide {stroke:#ffffff3f;stroke-width:.6;stroke-dasharray:4}
+.mdMod [data-md-scrub],.mdXYZ [data-md-scrub] {cursor:ew-resize}
+.mdMod [data-md-scrub] input:not(:focus),.mdXYZ [data-md-scrub] input:not(:focus) {cursor:inherit}
+
+.mpNumber:has(.mpLimit:not([hidden])):not(:focus-within) input,.mpNumber:has(.mpLimit:not([hidden])):not(:focus-within) small {opacity:0}
+.mpNumber:has(.mpLimit:not([hidden])) {position:relative}
+.mp-slider:not(.typed) .mpNumber:has(.mpLimit:not([hidden])) {position:absolute}
+.mpNumber .mpLimit {position:absolute;right:3px;pointer-events:none;color:var(--ink)}
+.mpNumber:focus-within .mpLimit {display:none}

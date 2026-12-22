@@ -1,0 +1,3 @@
+import{r as e}from"./rolldown-runtime-B0Z9INg1.js";import{t}from"./FBXLoader-HY_lwMQ5.js";var n=e({RepairingFBXLoader:()=>c,repairAsciiFbxBraces:()=>a}),r=/^(\t*)\w+:.*\{[\t \r]*$/,i=/^(\t*)\}([\t \r]*)$/;function a(e){let t=e.split(`
+`),n=[],a=0;for(let[e,o]of t.entries()){let s=r.exec(o);if(s){n.push(s[1].length);continue}let c=i.exec(o);if(!c)continue;let l=n.pop();l!==void 0&&l!==c[1].length&&(t[e]=`${`	`.repeat(l)}}${c[2]}`,a+=1)}return a===0?e:t.join(`
+`)}var o=`Kaydara FBX Binary`;function s(e){let t=new TextDecoder;if(t.decode(new Uint8Array(e,0,Math.min(18,e.byteLength)))===o)return e;let n=t.decode(e),r=a(n);return r===n?e:new TextEncoder().encode(r).buffer}var c=class extends t{parse(e,t){return super.parse(s(e),t)}};export{n,c as t};

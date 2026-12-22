@@ -1,0 +1,1 @@
+var e=`lang`,t=`chisel.locale`,n=`chisel-locale-changed`;function r(){if(typeof window>`u`)return!1;let n=null;try{n=window.localStorage.getItem(t)}catch{}let r=new URLSearchParams(window.location.search).get(e),i=navigator.languages??[navigator.language],a=[r,n].find(Boolean)??i[0];return a!==void 0&&a.toLowerCase().split(`-`)[0]!==`en`}export{r as i,e as n,t as r,n as t};

@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-B0Z9INg1.js";import{t}from"./jsx-runtime-B74pBk57.js";import{r as n}from"./submenu-delay-Co6XpbpR.js";var r=e(t(),1);function i(e){return(0,r.jsx)(n,{...e,"data-ui":`separator`})}export{i as t};

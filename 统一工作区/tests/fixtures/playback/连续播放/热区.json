@@ -1,0 +1,58 @@
+[
+ {
+  "ms": 271,
+  "label": "开始",
+  "file": "热区-000.jpg",
+  "camera": [],
+  "observer": "28",
+  "paths": [
+   false,
+   false,
+   false
+  ],
+  "pip": "00:00:05",
+  "play": "暂停"
+ },
+ {
+  "ms": 394,
+  "label": "蓝轴下方",
+  "file": "热区-001.jpg",
+  "camera": [],
+  "observer": "28",
+  "paths": [
+   false,
+   false,
+   false
+  ],
+  "pip": "00:00:08",
+  "play": "暂停"
+ },
+ {
+  "ms": 510,
+  "label": "同位置再次拖动",
+  "file": "热区-002.jpg",
+  "camera": [],
+  "observer": "28",
+  "paths": [
+   false,
+   false,
+   false
+  ],
+  "pip": "00:00:11",
+  "play": "暂停"
+ },
+ {
+  "ms": 615,
+  "label": "空白",
+  "file": "热区-003.jpg",
+  "camera": [],
+  "observer": "28",
+  "paths": [
+   false,
+   false,
+   false
+  ],
+  "pip": "00:00:14",
+  "play": "暂停"
+ }
+]

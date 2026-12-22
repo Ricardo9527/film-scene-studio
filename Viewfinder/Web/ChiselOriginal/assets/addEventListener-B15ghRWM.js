@@ -1,0 +1,1 @@
+import{r as e}from"./DirectionContext-DNYl4Sri.js";var t=typeof CSS<`u`&&!!CSS.supports?.(`-webkit-backdrop-filter:none`),n=!t&&e.includes(`firefox`);!t&&e.includes(`chrom`);function r(e,t,n,r){return e.addEventListener(t,n,r),()=>{e.removeEventListener(t,n,r)}}export{n,t as r,r as t};

@@ -1,0 +1,30 @@
+/* The editable range is projected over the existing stage. Only its
+   observer input layer and settings panel live in the native dialog. */
+#dlg.splatRegion[open]{
+ position:fixed;display:block;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;
+ margin:0;padding:0;border:0;border-radius:0;overflow:hidden;box-shadow:none;background:transparent;
+ animation:none
+}
+#dlg.splatRegion .regionSurface{position:absolute;pointer-events:auto;touch-action:none;outline:none}
+#dlg.splatRegion .regionInspector{
+ position:absolute;left:12px;top:calc(var(--head) + 10px);max-height:calc(100dvh - var(--head) - 22px);
+ width:clamp(310px,21vw,364px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff20;
+ border-radius:10px;background:#202225;box-shadow:0 14px 44px #0006,0 2px 5px #0004
+}
+#dlg.splatRegion .dlgHead,#dlg.splatRegion .dlgFoot{padding:10px 14px}
+#dlg.splatRegion .dlgBody{padding:10px 15px 14px;gap:9px}
+#dlg.splatRegion .regionRow label{flex:1;gap:2px;min-width:0}
+#dlg.splatRegion .regionRow input{min-width:0;font:11px var(--mono);text-align:right;padding-inline:3px}
+.regionCommands,.regionSummary{display:flex;gap:8px;align-items:center}
+.regionCommands button{flex:1}
+.regionSummary>.trim{font:11px var(--mono)}
+body:has(#dlg.splatRegion[open]) #stage :is(#gate,#readout,#coverage,#pip,.mdOverlay,#camGizmo){visibility:hidden}
+@media(max-width:1130px){
+ #dlg.splatRegion .regionInspector{left:auto;right:10px;width:310px}
+}
+@media(max-width:750px){
+ #dlg.splatRegion .regionInspector{top:auto;left:8px;right:8px;bottom:8px;max-height:40dvh;width:auto}
+ #dlg.splatRegion .dlgHead{min-height:36px}
+ #dlg.splatRegion .dlgHead,#dlg.splatRegion .dlgFoot{padding:6px 12px}
+ #dlg.splatRegion .dlgBody{padding:6px 13px;gap:7px}
+}

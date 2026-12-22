@@ -1,0 +1,1 @@
+import{Dt as e,Ut as t,nt as n,o as r,tt as i}from"./radix.module-Bvvx5BwN.js";var a=.98;function o(o){let s=o.get(`scales`),c=e(s.x.lessThanEqual(n(s.y,s.z)),t(1,0,0),e(s.y.lessThanEqual(s.z),t(0,1,0),t(0,0,1))),l=n(s.x,n(s.y,s.z)),u=i(s.x,i(s.y,s.z));return{normal:r.quatRotate(o.get(`quaternion`),c).normalize(),round:l.greaterThanEqual(u.mul(a))}}export{o as t};

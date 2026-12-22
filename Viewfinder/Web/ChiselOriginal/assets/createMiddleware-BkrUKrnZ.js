@@ -1,0 +1,1 @@
+var e=(t,n)=>{let r={type:`request`,...n||t};return{options:r,middleware:t=>e({},Object.assign(r,{middleware:t})),validator:t=>e({},Object.assign(r,{validator:t})),client:t=>e({},Object.assign(r,{client:t})),server:t=>e({},Object.assign(r,{server:t}))}};export{e as t};

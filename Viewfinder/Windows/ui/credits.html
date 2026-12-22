@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Atlas 消耗记录</title>
+  <link rel="stylesheet" href="panels.css">
+  <link rel="stylesheet" href="credits.css">
+  <script src="usage.js" defer></script>
+  <script src="credits.js" defer></script>
+</head>
+<body>
+<header class="row">
+  <h1>历史消耗</h1>
+  <button id="pricing" class="plain" popovertarget="prices">计价说明</button>
+  <button id="billing" class="plain">在 Atlas 查看官方账单 ↗</button>
+</header>
+<div id="filters" class="row">
+  <button id="tasks" popovertarget="taskList">全部任务</button>
+  <button id="projects" popovertarget="projectList">全部项目</button>
+  <button id="dates" popovertarget="calendar">近 30 天</button>
+</div>
+<p class="warning" role="status"></p>
+<section class="panel" id="chart">
+  <div class="row spread">
+    <div>消耗积分<div id="total"></div></div>
+    <div>每日用量 · 按任务<div id="hover"></div></div>
+  </div>
+  <div id="plot">
+    <div id="axis"></div>
+    <div id="bars"></div>
+    <span id="empty" hidden></span>
+  </div>
+  <div id="legend"></div>
+</section>
+<section>
+  <div class="row heading">
+    <h2>分类明细</h2>
+    <span id="selected"></span>
+    <button class="plain" id="whole" hidden>显示整个时段</button>
+    <div class="segmented" role="group" aria-label="分类">
+      <button id="byTask" aria-pressed="true">按任务</button>
+      <button id="byProject" aria-pressed="false">按项目</button>
+    </div>
+  </div>
+  <div class="panel" id="breakdown"></div>
+</section>
+<section>
+  <div class="row spread heading"><h2>逐笔记录</h2><span id="count"></span></div>
+  <div id="records"></div>
+</section>
+<div popover id="prices"></div>
+<div popover class="list" id="taskList"></div>
+<div popover class="list" id="projectList"></div>
+<div popover id="calendar"></div>
+</body>
+</html>

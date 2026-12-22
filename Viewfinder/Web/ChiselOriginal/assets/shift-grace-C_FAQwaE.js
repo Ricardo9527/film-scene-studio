@@ -1,0 +1,1 @@
+function e(e=()=>performance.now()){let t=!1,n=-1/0;return{held(){return t||e()-n<200},press(r){t&&!r&&(n=e()),t=r}}}export{e as t};

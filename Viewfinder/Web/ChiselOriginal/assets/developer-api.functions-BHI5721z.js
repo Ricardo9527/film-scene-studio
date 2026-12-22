@@ -1,0 +1,1 @@
+import{n as e,t}from"./createServerFn-CYHUJSfV.js";var n=t({method:`GET`}).handler(e(`34aecad964c3df961ec4f527e9f5ac6e6246c126534490d1cd86a4aa8ce94f18`)),r=t({method:`GET`}).handler(e(`bfb4426dfc61c069284edb0b393661099f4c78113a7384ea59d714e7424449c5`));export{n,r as t};

@@ -1,0 +1,35 @@
+/* The full-size WKWebView shares the title row with native macOS controls. */
+:root{--head:46px;--sub:32px}
+#top{padding:0 10px 0 78px;gap:3px}
+#top>.brand{width:29px;justify-content:center;padding:0}
+#top>.brand>svg:first-child{width:18px;height:18px}
+#top>.sep{margin:0 5px;height:15px}
+#top>.gap{min-width:26px;align-self:stretch}
+#top .crumb,#top .crumb button{min-width:0}
+#top .crumb .trim{max-width:min(22vw,340px)}
+#top button{height:26px;font-size:12px}
+#top .local{color:var(--faint);font-size:11px;padding-inline:7px;gap:5px}
+#top .local:hover{color:var(--ink)}
+#top .local:before{display:block;content:"";width:6px;height:6px;border:1px solid currentColor;border-radius:50%}
+#top .local.configured:before{background:currentColor}
+#leftTabs .tab,#rightTabs .tab{font-size:12px}
+#modes{height:var(--sub);padding-inline:10px}
+#modes button,#modes .vwSplit{height:24px;font-size:12px}
+#modes .vwSplit button{height:22px}
+#modes .sep{height:16px}
+@media(max-width:1100px){
+ #top>.sep{margin-inline:2px}
+ #top .topword>span{display:none}
+ #top>.topword{width:28px;padding:0;justify-content:center}
+ #top .crumb .trim{max-width:15vw}
+}
+#top>.local{display:inline-flex;flex:none}
+#top>.crumb>.project.trim{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:940px){#top>.local{margin-right:0;padding-inline:4px}#top .crumb .trim{max-width:14vw}}
+/* Keep the stage laid out while WebKit restores the document offscreen. */
+#studioOpening{display:none}
+html.studio-launching body {background:#111215}
+html.studio-launching body > :not(#studioOpening) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html.studio-launching #studioOpening{display:grid;position:fixed;inset:0;place-items:center;background:#111215;color:var(--faint);font-size:13px}
+.loadingProject{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:8px;background:var(--bar);border:1px solid var(--edge);z-index:99;box-shadow:0 6px 32px #0006}
+html.reduceMotion *,html.reduceMotion *::before,html.reduceMotion *::after{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}

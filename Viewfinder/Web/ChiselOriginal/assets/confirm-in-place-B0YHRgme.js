@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-B0Z9INg1.js";import{t}from"./react-tJoFEaIy.js";var n=e(t(),1),r=`You sure?`;function i(){let[e,t]=(0,n.useState)();return{arm:e=>()=>t(e),isArmed:t=>e===t,reset:()=>t(void 0)}}function a({armed:e,confirms:t}){return t&&!e}export{a as n,i as r,r as t};

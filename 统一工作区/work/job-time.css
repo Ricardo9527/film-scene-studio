@@ -1,0 +1,35 @@
+[data-job-time]{font:11px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.renderTime,.auxTimes{display:flex;align-items:center;gap:6px;min-width:0}
+.renderTime{justify-content:space-between}
+.renderTime small{overflow:hidden;text-overflow:ellipsis}
+.poseProgress .renderTime{margin-top:12px}
+.poseProgress #poseStatus{margin:0}
+.jobRow .renderTime{width:100%}
+#strip [data-job-time]{position:absolute;top:5px;right:5px;padding:2px 4px;border-radius:3px;background:#0d0e11d9;font-size:10px;pointer-events:none}
+#strip .narrow [data-job-time]{top:22px;right:2px;padding-inline:2px;font-size:9px}
+#strip .pendingShot:has([data-job-time]) .num{z-index:1}
+#lower .auxTimes{overflow-x:auto;scrollbar-width:none}
+#desk #lower #action .auxTimes button{font-size:11px;padding:0;height:17px;gap:6px;max-width:100%}
+#desk #lower #action:has(.auxTimes){padding-block:8px;gap:4px}
+#desk.fold #lower #action:has([data-job-time]) .jobDetail{min-width:0;overflow:hidden}
+#desk.fold #lower #action:has([data-render-status]) .jobDetail>.trim{display:none}
+
+.jobsBtn[data-unread]:has(#jobCount:empty)::after{content:"";position:absolute;top:1px;right:2px;width:6px;height:6px;background:var(--warm);border:1px solid var(--bar);border-radius:50%}
+#dlg .freshResult{display:flex;align-items:center;gap:7px;color:var(--warm);margin-bottom:6px}
+.jobDuration{display:inline-flex;align-items:center;gap:6px;color:#c5c9d1;font-size:12px;white-space:nowrap}
+.jobDuration time{color:var(--warm,#edc674);font-size:12px}
+.ma-ed-footer #editStatus{min-width:0;max-width:min(50vw,600px);overflow-wrap:anywhere}
+.ma-advice{color:#a9aeb7;font-size:12px;line-height:1.6}
+.ma-advice summary,.ma-ed-right details summary{cursor:pointer}
+.ma-advice summary:hover{color:#eee}
+.ma-advice p{margin:5px 0 0;overflow-wrap:anywhere}
+.ma-editor .ma-sec .ma-seed input:disabled{opacity:.6}
+
+#desk:not(.fold) #lower #action:has(.videoScope){padding-block:8px;gap:6px}
+#lower #action .videoScope{display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+#desk #lower #action .videoScope .videoDepth{height:19px;padding:0 2px;gap:1px;letter-spacing:0;font:inherit;color:var(--ink);background:#ffffff0b}
+#desk #lower #action .videoScope .videoDepth:hover{background:#ffffff1a}
+#desk.fold #lower #action .videoScope .videoDepth{height:13px;padding-inline:1px}
+#desk.fold #lower #action:has(.videoScope){padding-inline:4px;gap:4px}
+#desk.fold #lower #action:has(.videoScope) .jobDetail{max-height:26px;justify-content:flex-start;overflow:auto;scrollbar-width:none}
+#rightBody [data-a="job:option:withDepth"]:focus{outline:2px solid var(--warm);outline-offset:-2px}

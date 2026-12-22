@@ -1,0 +1,1 @@
+import{t as e}from"./useMatch-D8xwhTgR.js";function t(t){return e({...t,select:e=>t.select?t.select(e.context):e.context})}export{t};

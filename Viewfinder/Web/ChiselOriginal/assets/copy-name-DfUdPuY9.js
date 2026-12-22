@@ -1,0 +1,1 @@
+var e=/^(?<stem>.*?)(?:\.(?<index>\d{3,}))?$/u;function t(t,n){let r=e.exec(t)?.groups?.stem??t,i=new Set(n);for(let e=1;;e+=1){let t=`${r}.${String(e).padStart(3,`0`)}`;if(!i.has(t))return t}}function n(t){let n=e.exec(t)?.groups?.index;return n===void 0?{index:``,stem:t}:{index:`.${n}`,stem:t.slice(0,-(n.length+1))}}export{n,t};

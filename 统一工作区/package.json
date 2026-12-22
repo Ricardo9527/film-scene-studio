@@ -1,0 +1,22 @@
+{
+  "name": "film-scene-studio-workspace",
+  "version": "0.3.13",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node work/build.mjs",
+    "test": "bash tests/run.sh"
+  },
+  "devDependencies": {
+    "acorn": "8.16.0",
+    "esbuild": "0.27.4",
+    "eslint-scope": "8.4.0",
+    "gifenc": "1.0.3",
+    "h264-mp4-encoder": "1.0.12",
+    "jsdom": "26.1.0",
+    "lucide-static": "0.468.0",
+    "mediabunny": "1.66.7",
+    "playwright": "1.58.2",
+    "sharp": "0.35.4"
+  }
+}

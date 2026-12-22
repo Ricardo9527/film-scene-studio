@@ -1,3 +1,4 @@
-ff57bc5791ae58a3c51981d68feb4490a84e35336b5a0763bc293755fe6d9346  Film-Scene-Viewfinder-0.2.5-Setup-x64.exe
-24694758c72a3a72c2371dc6184edb9573655ec8c63d37d5f14130d3665f088e  Film-Scene-Viewfinder-0.2.5-mac-arm64.zip
-2733b9770ea622fc21858201a56f9c71eecca090971914b3c014e3d5a0bda047  Film-Scene-Viewfinder-0.2.5-win-x64.zip
+7d8bf62dd2326fea8da410ae926ad760b9b7f9305b89d0c43d8bbd5d555e05b6  Film-Scene-Studio-0.3.13-Setup-x64.exe
+f70e54c2c406b26090ac57e9ebfca854b9afa753c255d83b52dcf6c0a24e54e3  Film-Scene-Studio-0.3.13-mac-arm64.zip
+42856fae42ab6f9dc1af393a5f1bb9abc8f6e4cf69bd286507757c33e290f3d6  Film-Scene-Studio-0.3.13-mac-system-arm64.zip
+e898f67a9ba22c7077629062b350945684b2c1e144d3cbdf701270567d3f5e55  Film-Scene-Studio-0.3.13-win-x64.zip

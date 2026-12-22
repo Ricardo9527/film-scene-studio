@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-B0Z9INg1.js";var t=e({fbxMetersPerUnit:()=>n,fbxUnitScaleOf:()=>i});function n(e){return(e??1)/100}function r(e){let t=e?.userData.unitScaleFactor;return typeof t==`number`?t:void 0}function i(e){return n(r(e)??r(e.parent))}export{t as n,i as t};
