@@ -4,7 +4,21 @@
 
 [0.3.13 预发布版](https://github.com/Ricardo9527/film-scene-studio/releases/tag/v0.3.13) · [SHA-256 校验值](SHA256SUMS.txt) · [MCP 接入](MCP.md) · [MIT](LICENSE)
 
-## 下载安装
+## 让 Codex 帮你安装
+
+把下面这一行发给能操作你电脑的 Codex 即可。
+
+```text
+帮我安装 https://github.com/Ricardo9527/film-scene-studio
+```
+
+**默认一起配置 MCP**，让 Codex 可以连接 Studio，帮你布景、调整机位和编辑运镜。只想自己用软件时，补一句「只装软件，不配 MCP」。
+
+**给 Codex**　收到安装请求后，请先读 [AGENTS.md](AGENTS.md) 的安装步骤。按平台下载并校验本页的 **0.3.13 预发布版**，使用仓库脚本安装并注册内置的 `film_scene` MCP。已有同版应用时直接[配置连接](MCP.md)，无需重复安装或从源码编译。
+
+首次连接可能需要重新加载 Codex。打开 Studio 和一个工程后，可以问 Codex「我现在打开的是哪个场景？」来确认连接。
+
+## 手动下载安装
 
 | 平台 | 下载 | 安装方法 |
 | --- | --- | --- |
